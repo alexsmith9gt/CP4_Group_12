@@ -142,6 +142,13 @@ animation = FuncAnimation(fig, update, frames=range(len(x)), interval=10, blit=T
 ax.set_title("Inverted Pendulum Gif Without Controller")
 ax.set_xlim(-0.6, 0.6)
 ax.set_ylim(-0.3, 0.8)
+ax.plot([-0.6, 0.6], [0,0]) # bottom line
 ax.set_aspect('equal')
+ax.set_xlabel("x(m)")
+ax.set_ylabel("y(m)")
 ax.grid()
 plt.show()
+
+# For saving the gif rather than showing it:
+# animation.save("q_1_uncontrolled.gif", writer="pillow", fps=15)
+# plt.close(fig)
