@@ -96,55 +96,52 @@ plt.show()
 
 
 
-# fig, ax = plt.subplots()
+# Cart rectangle
+cart_width = 0.3
+cart_height = 0.2
+wheel_radius = cart_width/12
+
+cart = plt.Rectangle(xy=(0, 2*wheel_radius), width=cart_width, height=cart_height)
+left_wheel = plt.Circle(xy=(0+cart_width/6, wheel_radius), radius=wheel_radius)
+right_wheel = plt.Circle(xy=(0+5*cart_width/6, wheel_radius), radius=wheel_radius)
+ax.add_patch(cart)
+ax.add_patch(left_wheel)
+ax.add_patch(right_wheel)
+rod, = ax.plot([], [], 'o-', linewidth=3)
+mass, = ax.plot([], [], 'o', markersize=12)
+
+test, = ax.plot([],[])
+def update(frame):
+    # Cart position and pendulum angle at this time
+    cart_x = x[frame]
+    angle = theta[frame]
+
+    # Move cart and wheels
+    cart_bl_x = cart_x - cart_width/2 #x value of bottom left corner of cart
+    cart.set_xy((cart_bl_x, 2*wheel_radius))
+    left_wheel.set_center((cart_bl_x + cart_width/6, wheel_radius))
+    right_wheel.set_center((cart_bl_x + 5*cart_width/6, wheel_radius))
+
+    # Connection between cart and rod
+    pivot_x = cart_x
+    pivot_y = 2*wheel_radius + cart_height
+
+    # position of the mass on the end of the rod
+    mass_x = pivot_x + L*np.sin(angle)
+    mass_y = pivot_y + L*np.cos(angle)
+
+    # Update rod and mass
+    rod.set_data([pivot_x, mass_x], [pivot_y, mass_y])
+    mass.set_data([mass_x], [mass_y])
 
 
-# # Cart rectangle
-# cart_width = 0.3
-# cart_height = 0.2
-# wheel_radius = cart_width/12
+    return cart, left_wheel, right_wheel, rod, mass
 
-# cart = plt.Rectangle(xy=(0, 2*wheel_radius), width=cart_width, height=cart_height)
-# left_wheel = plt.Circle(xy=(0+cart_width/6, wheel_radius), radius=wheel_radius)
-# right_wheel = plt.Circle(xy=(0+5*cart_width/6, wheel_radius), radius=wheel_radius)
-# ax.add_patch(cart)
-# ax.add_patch(left_wheel)
-# ax.add_patch(right_wheel)
-# rod, = ax.plot([], [], 'o-', linewidth=3)
-# mass, = ax.plot([], [], 'o', markersize=12)
+animation = FuncAnimation(fig, update, frames=range(len(x)), interval=10, blit=True)
 
-# test, = ax.plot([],[])
-# def update(frame):
-#     # Cart position and pendulum angle at this time
-#     cart_x = x[frame]
-#     angle = theta[frame]
-
-#     # Move cart and wheels
-#     cart_bl_x = cart_x - cart_width/2 #x value of bottom left corner of cart
-#     cart.set_xy((cart_bl_x, 2*wheel_radius))
-#     left_wheel.set_center((cart_bl_x + cart_width/6, wheel_radius))
-#     right_wheel.set_center((cart_bl_x + 5*cart_width/6, wheel_radius))
-
-#     # Connection between cart and rod
-#     pivot_x = cart_x
-#     pivot_y = 2*wheel_radius + cart_height
-
-#     # position of the mass on the end of the rod
-#     mass_x = pivot_x + L*np.sin(angle)
-#     mass_y = pivot_y + L*np.cos(angle)
-
-#     # Update rod and mass
-#     rod.set_data([pivot_x, mass_x], [pivot_y, mass_y])
-#     mass.set_data([mass_x], [mass_y])
-
-
-#     return cart, left_wheel, right_wheel, rod, mass
-
-# animation = FuncAnimation(fig, update, frames=range(len(x)), interval=10, blit=True)
-
-# ax.set_title("Inverted Pendulum Gif Without Controller")
-# ax.set_xlim(-0.6, 0.6)
-# ax.set_ylim(-0.3, 0.8)
-# ax.set_aspect('equal')
-# ax.grid()
-# plt.show()
+ax.set_title("Inverted Pendulum Gif Without Controller")
+ax.set_xlim(-0.6, 0.6)
+ax.set_ylim(-0.3, 0.8)
+ax.set_aspect('equal')
+ax.grid()
+plt.show()
