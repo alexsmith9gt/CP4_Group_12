@@ -95,7 +95,7 @@ plt.show()
 
 
 
-
+fig, ax = plt.subplots()
 # Cart rectangle
 cart_width = 0.3
 cart_height = 0.2
@@ -110,7 +110,7 @@ ax.add_patch(right_wheel)
 rod, = ax.plot([], [], 'o-', linewidth=3)
 mass, = ax.plot([], [], 'o', markersize=12)
 
-test, = ax.plot([],[])
+
 def update(frame):
     # Cart position and pendulum angle at this time
     cart_x = x[frame]
